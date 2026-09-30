@@ -8,8 +8,11 @@ step. Host it on GitHub Pages, Netlify, Cloudflare Pages, or any web server.
 ## What's on the page
 
 - **3D scroll story.** The hero is a real-time 3D Cybertruck (three.js, WebGL)
-  built to the truck's actual proportions, lit in a studio environment with
-  reflections and shadows. Scrolling walks the camera through four beats
+  built to the truck's actual proportions: wedge nose with the light bar at
+  crease height, hood level with the belt line, long raked windshield, glass
+  roof, angular wheel cutouts with black liners and flares, lathe-built tires
+  with aero covers. It sits in a sunset studio environment with soft shadows,
+  a reflective floor and a bloom pass on the light bars (desktop only). Scrolling walks the camera through four beats
   (front three-quarter, side profile, low rear, top-down) while the
   specialist pitch plays as captions. Drag to orbit at any point.
 - **Live wrap configurator** on the first beat. 15 looks (factory stainless,

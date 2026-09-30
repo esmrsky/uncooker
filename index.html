@@ -51,7 +51,7 @@
 </head>
 <body>
 
-<a class="skip" href="#build">Skip to the configurator</a>
+<a class="skip" href="#drive">Skip the 3D intro</a>
 
 <header class="nav" id="top">
   <a class="nav__brand" href="#top" aria-label="FACET home">
@@ -62,8 +62,7 @@
   <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu"><span></span><span></span></button>
   <nav class="nav__menu" id="navMenu">
     <a href="#build">Build</a>
-    <a href="#why">Why us</a>
-    <a href="#drive">The drive</a>
+        <a href="#drive">The drive</a>
     <a href="#process">Process</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
@@ -73,144 +72,66 @@
 
 <main>
 
-<!-- ============ HERO + CONFIGURATOR ============ -->
-<section class="hero" id="build">
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <p class="eyebrow"><span class="dot"></span>Cybertruck-only wrap studio · Binghamton, NY</p>
-      <h1 class="hero__title">Tesla shipped it unfinished.<br><em>We finish it.</em></h1>
-      <p class="hero__lede">Color-change wraps, stealth PPF and blackout packages for one truck and one truck only. Owners drive in from Syracuse, Ithaca, Scranton, Albany and the city, because the result is worth the miles.</p>
-      <div class="hero__cta">
-        <a class="btn btn--accent" href="#swatches">Build your look</a>
-        <a class="btn btn--ghost" href="sms:+16075550100?&body=Hi%20FACET%2C%20here%27s%20my%20Cybertruck.">Text us a photo</a>
+<!-- ============ HERO · 3D SCROLL STORY + CONFIGURATOR ============ -->
+<section class="story" id="build" data-step="0">
+  <div class="story__sticky">
+    <canvas id="truckCanvas" class="story__canvas" aria-label="Interactive 3D Cybertruck in your selected wrap. Drag to orbit."></canvas>
+    <img class="story__fallback" src="assets/hero-fallback.jpg" alt="Cybertruck in satin black wrap, three-quarter front view" hidden>
+
+    <div class="story__hero wrap">
+      <div class="story__copy">
+        <p class="eyebrow"><span class="dot"></span>Cybertruck-only wrap studio · Binghamton, NY</p>
+        <h1 class="hero__title">Tesla shipped it unfinished.<br><em>We finish it.</em></h1>
+        <p class="hero__lede">Color-change wraps, stealth PPF and blackout packages for one truck and one truck only. Owners drive in from Syracuse, Ithaca, Scranton, Albany and the city, because the result is worth the miles.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="#quote">Get a number</a>
+          <a class="btn btn--ghost" href="sms:+16075550100?&body=Hi%20FACET%2C%20here%27s%20my%20Cybertruck.">Text us a photo</a>
+        </div>
       </div>
     </div>
 
-    <div class="stage" id="stage">
-      <div class="stage__truck">
-        <svg id="truck" class="truck" viewBox="0 0 1000 380" role="img" aria-labelledby="truckTitle truckDesc">
-          <title id="truckTitle">Cybertruck side profile in your selected wrap</title>
-          <desc id="truckDesc">A faceted illustration of a Tesla Cybertruck that recolors as you choose a wrap.</desc>
-          <defs>
-            <linearGradient id="wrapGrad" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="340">
-              <stop offset="0" stop-color="#1a1b1d"/>
-              <stop offset="0.5" stop-color="#1a1b1d"/>
-              <stop offset="1" stop-color="#1a1b1d"/>
-            </linearGradient>
-            <linearGradient id="specGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
-              <stop offset="0.38" stop-color="#ffffff" stop-opacity="0.04"/>
-              <stop offset="0.52" stop-color="#ffffff" stop-opacity="0.16"/>
-              <stop offset="0.62" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="1" stop-color="#000000" stop-opacity="0.18"/>
-            </linearGradient>
-            <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.42"/>
-              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#3a4046"/>
-              <stop offset="0.5" stop-color="#15181b"/>
-              <stop offset="1" stop-color="#2a2f34"/>
-            </linearGradient>
-            <clipPath id="bodyClip">
-              <polygon points="18,222 118,186 335,170 478,72 975,186 985,268 950,318 60,318 28,262"/>
-              <polygon points="118,318 150,224 282,224 314,318"/>
-              <polygon points="690,318 722,224 854,224 886,318"/>
-            </clipPath>
-            <filter id="glow" x="-20%" y="-200%" width="140%" height="500%">
-              <feGaussianBlur stdDeviation="3" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-
-          <ellipse class="t-shadow" cx="500" cy="354" rx="470" ry="12"/>
-
-          <g class="t-body">
-            <polygon class="facet" points="18,222 118,186 118,252 26,252"/>
-            <polygon class="facet" points="118,186 975,186 981,252 118,252"/>
-            <polygon class="facet" points="26,252 981,252 985,268 950,318 60,318 28,262"/>
-            <polygon class="facet" points="118,186 335,170 335,186"/>
-            <polygon class="facet" points="662,114 975,186 662,186"/>
-            <!-- shading overlays (finish-independent) -->
-            <polygon class="shade shade--hi" points="18,222 118,186 118,252 26,252"/>
-            <polygon class="shade shade--hi2" points="662,114 975,186 662,186"/>
-            <polygon class="shade shade--lo" points="26,252 981,252 985,268 950,318 60,318 28,262"/>
-            <polygon class="shade shade--mid" points="118,186 335,170 335,186"/>
-          </g>
-
-          <polygon class="t-glass" points="335,170 478,72 662,114 662,170"/>
-          <line class="t-pillar" x1="478" y1="74" x2="440" y2="170"/>
-
-          <!-- wheel wells, wheels, flares -->
-          <polygon class="t-well" points="148,318 172,236 258,236 282,318"/>
-          <polygon class="t-well" points="720,318 744,236 830,236 854,318"/>
-          <g class="t-wheel" transform="translate(215,281)">
-            <circle class="tire" r="64"/>
-            <circle class="tire-inner" r="50"/>
-            <polygon class="rim" points="38,0 19,32.9 -19,32.9 -38,0 -19,-32.9 19,-32.9"/>
-            <polygon class="rim-inner" points="22,0 11,19 -11,19 -22,0 -11,-19 11,-19"/>
-            <circle class="hub" r="7"/>
-          </g>
-          <g class="t-wheel" transform="translate(790,281)">
-            <circle class="tire" r="64"/>
-            <circle class="tire-inner" r="50"/>
-            <polygon class="rim" points="38,0 19,32.9 -19,32.9 -38,0 -19,-32.9 19,-32.9"/>
-            <polygon class="rim-inner" points="22,0 11,19 -11,19 -22,0 -11,-19 11,-19"/>
-            <circle class="hub" r="7"/>
-          </g>
-          <path class="t-flare" fill-rule="evenodd" d="M118,318 L150,224 L282,224 L314,318 Z M148,318 L172,236 L258,236 L282,318 Z"/>
-          <path class="t-flare" fill-rule="evenodd" d="M690,318 L722,224 L854,224 L886,318 Z M720,318 L744,236 L830,236 L854,318 Z"/>
-          <polygon class="t-rocker" points="60,318 950,318 938,334 72,334"/>
-
-          <!-- finish overlays -->
-          <g clip-path="url(#bodyClip)">
-            <rect class="t-spec" x="0" y="60" width="1000" height="280" fill="url(#specGrad)"/>
-            <rect class="t-sweep" x="-320" y="40" width="240" height="320" fill="url(#sweepGrad)" transform="skewX(-22)"/>
-          </g>
-
-          <!-- panel cuts & lights -->
-          <path class="t-cut" d="M432,187 L428,317 M562,187 L558,317 M662,187 L662,317 M118,187 L118,251"/>
-          <line class="t-headlight" x1="18" y1="222" x2="118" y2="186" filter="url(#glow)"/>
-          <line class="t-taillight" x1="975" y1="186" x2="985" y2="268" filter="url(#glow)"/>
-
-          <!-- build-in outline (animates once on load) -->
-          <g class="t-outline" aria-hidden="true">
-            <polygon pathLength="1" points="18,222 118,186 335,170 478,72 975,186 985,268 950,318 60,318 28,262"/>
-            <polygon pathLength="1" points="335,170 478,72 662,114 662,170"/>
-            <polygon pathLength="1" points="118,318 150,224 282,224 314,318"/>
-            <polygon pathLength="1" points="690,318 722,224 854,224 886,318"/>
-          </g>
-        </svg>
+    <div class="story__strip">
+      <div class="wrap story__strip-inner">
+        <div class="stage__readout">
+          <span class="mono">LOOK</span>
+          <strong id="lookName">Satin Black</strong>
+          <span id="lookMeta" class="mono">satin · color-matched flares · black wheels</span>
+        </div>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Choose a wrap"></div>
+        <div class="stage__options">
+          <label class="switch"><input type="checkbox" id="optFlares" checked><span class="switch__track"></span>Color-match flares</label>
+          <label class="switch"><input type="checkbox" id="optWheels" checked><span class="switch__track"></span>Black wheels</label>
+          <div class="stage__actions">
+            <button class="btn btn--ghost btn--sm" type="button" id="btnRandom">Surprise me</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="btnShare">Share</button>
+            <a class="btn btn--accent btn--sm" href="#quote" id="btnLock">Lock in this look</a>
+          </div>
+        </div>
+        <p class="stage__note mono" id="shareNote" aria-live="polite"></p>
       </div>
-
-      <div class="stage__readout">
-        <span class="mono">LOOK</span>
-        <strong id="lookName">Satin Black</strong>
-        <span id="lookMeta" class="mono">satin · color-matched flares · black wheels</span>
-      </div>
-
-      <div class="swatches" id="swatches" role="radiogroup" aria-label="Choose a wrap"></div>
-
-      <div class="stage__options">
-        <label class="switch"><input type="checkbox" id="optFlares" checked><span class="switch__track"></span>Color-match the flares</label>
-        <label class="switch"><input type="checkbox" id="optWheels" checked><span class="switch__track"></span>Black wheels</label>
-      </div>
-
-      <div class="stage__actions">
-        <button class="btn btn--ghost" type="button" id="btnRandom">Surprise me</button>
-        <button class="btn btn--ghost" type="button" id="btnShare">Share this look</button>
-        <a class="btn btn--accent" href="#quote" id="btnLock">Lock in this look</a>
-      </div>
-      <p class="stage__note mono" id="shareNote" aria-live="polite"></p>
     </div>
 
-    <dl class="hero__facts">
-      <div><dt>Film</dt><dd>Cast only. 3M · Avery · KPMF · XPEL</dd></div>
-      <div><dt>Edges</dt><dd>Wrapped, never cut on the steel</dd></div>
-      <div><dt>Turnaround</dt><dd>Four days, typical</dd></div>
-    </dl>
+    <div class="story__captions wrap">
+      <div class="caption" data-cap="1">
+        <p class="mono caption__k">01 · Why a specialist</p>
+        <h2>Flat panels forgive nothing.</h2>
+        <p>Every other truck has curves to hide a seam. A Cybertruck is a mirror of the installer's discipline. One continuous panel per facet wherever the film allows, seams tucked into the creases, every edge wrapped instead of trimmed on the metal.</p>
+      </div>
+      <div class="caption" data-cap="2">
+        <p class="mono caption__k">02 · Why a specialist</p>
+        <h2>Stainless plays by its own rules.</h2>
+        <p>Bare steel needs its own decontamination and prep, and the truck comes apart differently than anything with paint. We built the process around the Cybertruck instead of adapting a paint-shop routine to it.</p>
+      </div>
+      <div class="caption" data-cap="3">
+        <p class="mono caption__k">03 · Why a specialist</p>
+        <h2>Every truck leaves with a spec sheet.</h2>
+        <p>Film brand and batch, install date, care guide, warranty registration and a 12-month check-in. You see the finished truck on video before you make the return trip.</p>
+        <a class="btn btn--accent" href="#drive">See the drive</a>
+      </div>
+    </div>
+
+    <ol class="story__steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    <p class="story__hint mono" aria-hidden="true">Scroll to walk around · drag to orbit</p>
   </div>
 </section>
 
@@ -221,34 +142,6 @@
     <span>Satin Black</span><span>Matte Military Green</span><span>Stealth PPF</span><span>Gloss Midnight Blue</span><span>Satin Flip Psychedelic</span><span>Chrome delete</span><span>Brushed Titanium</span><span>Gloss Hot Rod Red</span><span>Full blackout</span><span>Satin Pearl White</span><span>Matte Desert Sand</span><span>Gloss Racing Green</span>
   </div>
 </div>
-
-<!-- ============ WHY ============ -->
-<section class="section why" id="why">
-  <div class="wrap">
-    <div class="section__head reveal">
-      <p class="eyebrow">Why a specialist</p>
-      <h2>One truck. Nothing else. On purpose.</h2>
-      <p class="lede">Most shops wrap a Cybertruck the way they wrap everything else. That is exactly the problem. This truck punishes generalists.</p>
-    </div>
-    <div class="facets">
-      <article class="facet-card reveal">
-        <svg class="facet-card__icon" viewBox="0 0 48 48" aria-hidden="true"><polygon points="4,34 20,10 44,20 40,38"/></svg>
-        <h3>Flat panels forgive nothing.</h3>
-        <p>Every other truck has curves to hide a seam. A Cybertruck is a mirror of the installer's discipline. We run one continuous panel per facet wherever the film allows, tuck seams into the creases, and wrap every edge instead of trimming on the metal.</p>
-      </article>
-      <article class="facet-card reveal">
-        <svg class="facet-card__icon" viewBox="0 0 48 48" aria-hidden="true"><polygon points="6,30 24,8 42,30 24,40"/><line x1="24" y1="8" x2="24" y2="40"/></svg>
-        <h3>Stainless plays by its own rules.</h3>
-        <p>Bare steel needs its own decontamination and prep, and the truck comes apart differently than anything with paint. We built our process around the Cybertruck instead of adapting a paint-shop routine to it.</p>
-      </article>
-      <article class="facet-card reveal">
-        <svg class="facet-card__icon" viewBox="0 0 48 48" aria-hidden="true"><polygon points="8,8 40,8 40,40 8,40"/><line x1="14" y1="18" x2="34" y2="18"/><line x1="14" y1="26" x2="34" y2="26"/><line x1="14" y1="34" x2="26" y2="34"/></svg>
-        <h3>Every truck leaves with a spec sheet.</h3>
-        <p>Film brand and batch, install date, care guide, warranty registration and a 12-month check-in. You get the reveal on video before you make the return trip, so there are no surprises when you arrive.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
 <!-- ============ THE DRIVE ============ -->
 <section class="section drive" id="drive">
@@ -453,6 +346,8 @@
   <a class="btn btn--accent" href="#quote">Get a quote</a>
 </div>
 
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
 <script src="app.js" defer></script>
+<script type="module" src="truck3d.js"></script>
 </body>
 </html>

@@ -1,17 +1,26 @@
 # FACET · Cybertruck wraps · Binghamton, NY
 
-A static, dependency-free marketing site built to pull Cybertruck owners in from
-hours away. Three files do all the work: `index.html`, `styles.css`, `app.js`.
-No build step. Host it on GitHub Pages, Netlify, Cloudflare Pages, or any
-web server.
+A static marketing site built to pull Cybertruck owners in from hours away.
+Four files do all the work: `index.html`, `styles.css`, `app.js` and
+`truck3d.js`, plus a vendored copy of three.js in `vendor/three/`. No build
+step. Host it on GitHub Pages, Netlify, Cloudflare Pages, or any web server.
 
 ## What's on the page
 
-- **Live wrap configurator** in the hero. A faceted vector Cybertruck recolors
-  in real time across 14 looks (satin, matte, gloss, color-shift, metallic,
-  PPF). The whole page's accent color adopts the chosen wrap. Every look has a
-  shareable URL (`?look=gloss-hot-rod-red&flares=black`) and "Lock in this look"
-  carries the choice into the quote form.
+- **3D scroll story.** The hero is a real-time 3D Cybertruck (three.js, WebGL)
+  built to the truck's actual proportions, lit in a studio environment with
+  reflections and shadows. Scrolling walks the camera through four beats
+  (front three-quarter, side profile, low rear, top-down) while the
+  specialist pitch plays as captions. Drag to orbit at any point.
+- **Live wrap configurator** on the first beat. 15 looks (factory stainless,
+  satin, matte, gloss, color-shift, metallic, chrome, stealth PPF) drive
+  physically based materials: gloss gets a clearcoat, color-shift film uses
+  thin-film iridescence, chrome is a true mirror. The whole page's accent
+  color adopts the chosen wrap. Every look has a shareable URL
+  (`?look=gloss-hot-rod-red&flares=black`) and "Lock in this look" carries
+  the choice into the quote form.
+- **No-WebGL fallback.** If WebGL is unavailable the canvas is replaced by
+  `assets/hero-fallback.jpg`, a render of the 3D scene.
 - **Drive-time map.** Binghamton at the center, 17 cities placed on 1/2/3-hour
   rings. Click a city for the route, the time, and a travel plan.
 - Why-a-specialist, four-day process, pricing tiers, FAQ, quote form,
@@ -37,6 +46,15 @@ Also true of the copy: the drive section makes promises (rides arranged, return
 delivery, Saturday drop-off, video reveal, 12-month check-in). Keep the ones you
 will honor, delete the rest.
 
+## Swapping in a licensed 3D model
+
+The truck is built in code (`truck3d.js`, the `ST` station table) so the site
+ships with nothing you need a license for. If you buy or commission a detailed
+Cybertruck `.glb`, set `TRUCK_MODEL_URL` at the top of `truck3d.js` to its
+path. Meshes whose material is named `body` take the configurator's wrap
+material. Keep it under ~5 MB and Draco-free (the loader is vendored without
+the Draco decoder).
+
 ## Adding real photos
 
 The site ships with vector art so it looks finished without photos. Real trucks
@@ -49,12 +67,16 @@ convert better. The natural spots:
 
 ## Regenerating the social preview image
 
-`assets/og.html` is a 1200×630 page. Screenshot it with any headless browser,
-e.g. Playwright:
+`assets/og.html` is a 1200×630 page that layers the headline over
+`assets/hero-fallback.jpg`. Screenshot it with any headless browser, e.g.
+Playwright:
 
 ```
 npx playwright screenshot --viewport-size=1200,630 assets/og.html assets/og.png
 ```
+
+To refresh `hero-fallback.jpg` itself, screenshot the `#truckCanvas` element
+of `index.html` at 1600×900 with the page UI hidden.
 
 ## Renaming the repo
 

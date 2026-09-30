@@ -9,9 +9,10 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------ */
-  /* 1. Configurator                                                     */
+  /* 1. Configurator (UI + state; truck3d.js listens for "facet:look")    */
   /* ------------------------------------------------------------------ */
   var LOOKS = [
+    { id: 'factory-stainless',  name: 'Factory Stainless',        finish: 'stainless', c: '#b9bcbf', bare: true },
     { id: 'satin-black',        name: 'Satin Black',              finish: 'satin', c: '#1a1b1d' },
     { id: 'matte-military',     name: 'Matte Military Green',     finish: 'matte', c: '#3d4a3b' },
     { id: 'satin-dark-gray',    name: 'Satin Dark Gray',          finish: 'satin', c: '#5b6067' },
@@ -24,11 +25,10 @@
     { id: 'satin-flip-psych',   name: 'Satin Flip Psychedelic',   finish: 'flip',  c: '#5a2d8a', c2: '#1a8a8c' },
     { id: 'satin-flip-glacial', name: 'Satin Flip Glacial Frost', finish: 'flip',  c: '#dfe6ee', c2: '#7fb3e6' },
     { id: 'brushed-titanium',   name: 'Brushed Titanium',         finish: 'metal', c: '#8d8f8b' },
-    { id: 'stealth-ppf',        name: 'Stainless + Stealth PPF',  finish: 'ppf',   c: '#b4b7ba' },
-    { id: 'gloss-ppf',          name: 'Stainless + Gloss PPF',    finish: 'gloss', c: '#c2c5c8' }
+    { id: 'mirror-chrome',      name: 'Mirror Chrome',            finish: 'chrome', c: '#d9dcdf' },
+    { id: 'stealth-ppf',        name: 'Stainless + Stealth PPF',  finish: 'ppf',   c: '#b4b7ba' }
   ];
-  var SPEC = { gloss: 0.6, satin: 0.3, matte: 0.09, flip: 0.34, metal: 0.55, ppf: 0.24 };
-  var FINISH_WORD = { gloss: 'gloss', satin: 'satin', matte: 'matte', flip: 'color-shift', metal: 'metallic', ppf: 'satin ppf' };
+  var FINISH_WORD = { gloss: 'gloss', satin: 'satin', matte: 'matte', flip: 'color-shift', metal: 'metallic', chrome: 'chrome', ppf: 'satin ppf', stainless: 'bare steel' };
 
   /* colour helpers */
   function hexToRgb(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
@@ -52,25 +52,17 @@
     var q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
     return [f(p, q, h + 1 / 3) * 255, f(p, q, h) * 255, f(p, q, h - 1 / 3) * 255];
   }
-  function shift(hex, dl, ds) {
-    var rgb = hexToRgb(hex), hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
-    var out = hslToRgb(hsl[0], Math.max(0, Math.min(1, hsl[1] + (ds || 0))), Math.max(0, Math.min(1, hsl[2] + dl)));
-    return rgbToHex(out[0], out[1], out[2]);
-  }
   function luminance(hex) { var c = hexToRgb(hex).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
 
   /* the page accent adopts the chosen wrap, nudged until it reads on the dark ground */
   function accentFor(look) {
     var src = look.c2 && luminance(look.c2) > luminance(look.c) ? look.c2 : look.c;
     var rgb = hexToRgb(src), hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
-    if (hsl[1] < 0.14) return hsl[2] < 0.4 ? '#d3d6d9' : src;         /* blacks & greys fall back to steel */
+    if (hsl[1] < 0.14) return hsl[2] < 0.4 ? '#d3d6d9' : src;
     var out = hslToRgb(hsl[0], Math.max(hsl[1], 0.6), Math.max(hsl[2], 0.56));
     return rgbToHex(out[0], out[1], out[2]);
   }
 
-  var truck = document.getElementById('truck');
-  var stops = truck ? truck.querySelectorAll('#wrapGrad stop') : [];
-  var grad = document.getElementById('wrapGrad');
   var swatchWrap = document.getElementById('swatches');
   var lookName = document.getElementById('lookName');
   var lookMeta = document.getElementById('lookMeta');
@@ -79,41 +71,20 @@
   var fLook = document.getElementById('fLook');
   var fLookText = document.getElementById('fLookText');
   var shareNote = document.getElementById('shareNote');
-  var state = { look: LOOKS[0], flares: true, wheels: true };
-
-  function setGradient(look) {
-    if (look.finish === 'flip') {
-      grad.setAttribute('x1', '0'); grad.setAttribute('y1', '0'); grad.setAttribute('x2', '1000'); grad.setAttribute('y2', '120');
-      stops[0].setAttribute('stop-color', look.c); stops[1].setAttribute('stop-color', look.c2); stops[2].setAttribute('stop-color', look.c);
-    } else if (look.finish === 'metal') {
-      grad.setAttribute('x1', '0'); grad.setAttribute('y1', '60'); grad.setAttribute('x2', '0'); grad.setAttribute('y2', '340');
-      stops[0].setAttribute('stop-color', shift(look.c, 0.16)); stops[1].setAttribute('stop-color', look.c); stops[2].setAttribute('stop-color', shift(look.c, -0.12));
-    } else {
-      grad.setAttribute('x1', '0'); grad.setAttribute('y1', '60'); grad.setAttribute('x2', '0'); grad.setAttribute('y2', '340');
-      var hi = look.finish === 'gloss' ? shift(look.c, 0.05) : look.c;
-      stops[0].setAttribute('stop-color', hi); stops[1].setAttribute('stop-color', look.c); stops[2].setAttribute('stop-color', shift(look.c, -0.04));
-    }
-  }
+  var state = { look: LOOKS[1], flares: true, wheels: true };
 
   function describe() {
     return state.look.name + ' · ' + (state.flares ? 'color-matched flares' : 'black flares') + ' · ' + (state.wheels ? 'black wheels' : 'bare wheels');
   }
 
-  function render(sweep) {
+  function render() {
     var look = state.look;
-    setGradient(look);
-    truck.style.setProperty('--spec', SPEC[look.finish]);
-    truck.style.setProperty('--flare', shift(look.c2 || look.c, -0.14));
-    truck.classList.toggle('flares-match', state.flares);
-    truck.classList.toggle('wheels-black', state.wheels);
-
     var accent = accentFor(look);
     var root = document.documentElement;
     root.style.setProperty('--accent', accent);
     root.style.setProperty('--accent-ink', luminance(accent) > 0.35 ? '#0a0b0c' : '#f1f2f0');
     var a = hexToRgb(accent);
     root.style.setProperty('--accent-soft', 'rgba(' + a.join(',') + ',.14)');
-    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', '#0a0b0c');
 
     lookName.textContent = look.name;
     lookMeta.textContent = FINISH_WORD[look.finish] + ' · ' + (state.flares ? 'color-matched flares' : 'black flares') + ' · ' + (state.wheels ? 'black wheels' : 'bare wheels');
@@ -132,32 +103,30 @@
     if (!state.wheels) params.set('wheels', 'bare');
     try { history.replaceState(null, '', '?' + params.toString() + location.hash); } catch (e) {}
 
-    if (sweep && !reduceMotion) {
-      truck.classList.remove('is-sweeping');
-      void truck.getBoundingClientRect();
-      truck.classList.add('is-sweeping');
-    }
+    var detail = { look: look, flares: state.flares, wheels: state.wheels };
+    window.FACET_STATE = detail;
+    window.dispatchEvent(new CustomEvent('facet:look', { detail: detail }));
   }
 
-  function pick(id, sweep) {
+  function pick(id) {
     var look = LOOKS.filter(function (l) { return l.id === id; })[0];
     if (!look) return;
     state.look = look;
-    render(sweep !== false);
+    render();
   }
 
-  if (truck && swatchWrap) {
+  if (swatchWrap) {
     LOOKS.forEach(function (l) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'swatch' + (l.finish === 'flip' ? ' swatch--flip' : '') + (l.finish === 'metal' ? ' swatch--metal' : '');
+      b.className = 'swatch' + (l.finish === 'flip' ? ' swatch--flip' : '') + (l.finish === 'metal' || l.finish === 'chrome' || l.finish === 'stainless' || l.finish === 'ppf' ? ' swatch--metal' : '');
       b.setAttribute('role', 'radio');
       b.setAttribute('aria-checked', 'false');
       b.dataset.id = l.id;
       b.title = l.name;
       b.style.setProperty('--sw', l.c);
       if (l.c2) b.style.setProperty('--sw2', l.c2);
-      b.style.setProperty('--sw-gloss', l.finish === 'gloss' ? 0.75 : l.finish === 'matte' ? 0.15 : 0.45);
+      b.style.setProperty('--sw-gloss', l.finish === 'gloss' || l.finish === 'chrome' ? 0.8 : l.finish === 'matte' ? 0.15 : 0.45);
       b.innerHTML = '<span>' + l.name + '</span>';
       b.addEventListener('click', function () { pick(l.id); });
       swatchWrap.appendChild(b);
@@ -169,11 +138,11 @@
       var on = swatchWrap.querySelector('.swatch[aria-checked="true"]'); if (on) on.focus();
     });
 
-    optFlares.addEventListener('change', function () { state.flares = optFlares.checked; render(false); });
-    optWheels.addEventListener('change', function () { state.wheels = optWheels.checked; render(false); });
+    optFlares.addEventListener('change', function () { state.flares = optFlares.checked; render(); });
+    optWheels.addEventListener('change', function () { state.wheels = optWheels.checked; render(); });
 
     document.getElementById('btnRandom').addEventListener('click', function () {
-      var others = LOOKS.filter(function (l) { return l.id !== state.look.id; });
+      var others = LOOKS.filter(function (l) { return l.id !== state.look.id && !l.bare; });
       var l = others[Math.floor(Math.random() * others.length)];
       state.flares = Math.random() > 0.35; state.wheels = Math.random() > 0.3;
       optFlares.checked = state.flares; optWheels.checked = state.wheels;
@@ -198,14 +167,8 @@
     if (q.get('flares') === 'black') { state.flares = false; optFlares.checked = false; }
     if (q.get('wheels') === 'bare') { state.wheels = false; optWheels.checked = false; }
     var initial = q.get('look');
-    state.look = LOOKS.filter(function (l) { return l.id === initial; })[0] || LOOKS[0];
-    render(false);
-
-    /* build-in on first paint, then a sweep */
-    if (!reduceMotion) {
-      truck.classList.add('is-building');
-      setTimeout(function () { truck.classList.remove('is-building'); truck.classList.add('is-sweeping'); }, 1900);
-    }
+    state.look = LOOKS.filter(function (l) { return l.id === initial; })[0] || LOOKS[1];
+    render();
   }
 
   /* pricing "Quote this" buttons preselect the service */
